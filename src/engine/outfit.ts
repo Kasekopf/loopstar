@@ -261,7 +261,11 @@ export function equipCharging(
     (itemAmount($item`star`) < 8 || itemAmount($item`line`) < 7) &&
     !have($item`Richard's star key`) &&
     !get("nsTowerDoorKeysUsed").includes("Richard's star key");
-  if (get("camelSpit") < 100 && (need_bowling_balls || need_star_key) && !args.sea) {
+  if (
+    get("camelSpit") < 100 &&
+    (need_bowling_balls || need_star_key) &&
+    myPath() !== $path`11,037 Leagues Under the Sea`
+  ) {
     outfit.equip($familiar`Melodramedary`);
   }
 
@@ -270,7 +274,7 @@ export function equipCharging(
       !have($item`ring of Detect Boring Doors`) ||
       !have($item`Pick-O-Matic lockpicks`)) &&
     keyStrategy.useful(Keys.Dungeon) !== false &&
-    !args.sea
+    myPath() !== $path`11,037 Leagues Under the Sea`
   ) {
     outfit.equip($familiar`Gelatinous Cubeling`);
   }
