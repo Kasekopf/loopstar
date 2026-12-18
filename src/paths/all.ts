@@ -45,13 +45,20 @@ export function loadEngine(path: PathInfo): Engine {
     return t;
   });
 
-  const ignoreTasks = args.debug.ignoretasks?.split(",") ?? [];
-  const completedTasks = args.debug.completedtasks?.split(",") ?? [];
+  // Ignore task names that were previously removed, so users with old script args don't crash.
+  const removedTasks = new Set(["Misc/Leaf Canopy Bed"]);
+  const normalizeTaskName = (name: string) => name.trim().replace(/"/g, "");
+  const ignoreTasks = (args.debug.ignoretasks?.split(",") ?? [])
+    .map(normalizeTaskName)
+    .filter((name) => !removedTasks.has(name));
+  const completedTasks = (args.debug.completedtasks?.split(",") ?? [])
+    .map(normalizeTaskName)
+    .filter((name) => !removedTasks.has(name));
   const deltas = [
     ...ignoreTasks.map(
       (name) =>
         <NamedDeltaTask>{
-          name: name.trim().replace('"', ""),
+          name,
           replace: {
             ready: () => false,
           },
@@ -61,7 +68,7 @@ export function loadEngine(path: PathInfo): Engine {
     ...completedTasks.map(
       (name) =>
         <NamedDeltaTask>{
-          name: name.trim().replace('"', ""),
+          name,
           replace: {
             completed: () => true,
           },
