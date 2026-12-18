@@ -26,8 +26,12 @@ import { args } from "../args";
 import { forceItemSources, yellowRaySources } from "../resources/yellowray";
 import { ChainSource, WandererSource, wandererSources } from "../resources/wanderer";
 import { getActiveBackupTarget } from "../resources/backup";
-import { breathitinProgress, BreathitinStates, cosmicBowlingBallReady } from "../lib";
-import { asdonBanishAvailable } from "../resources/runaway";
+import {
+  asdonBanishAvailable,
+  breathitinProgress,
+  BreathitinStates,
+  cosmicBowlingBallReady,
+} from "../lib";
 import { globalAbsorbState } from "../paths/gyou/absorb";
 
 export class Priorities {
