@@ -32,6 +32,7 @@ import {
   print,
   printHtml,
   restoreHp,
+  setLocation,
   Slot,
   totalTurnsPlayed,
   toUrl,
@@ -668,6 +669,8 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
   }
 
   override dress(task: ActiveTask, outfit: Outfit): void {
+    if (task.do instanceof Location) setLocation(task.do);
+
     const effects: Effect[] = undelay(task.effects) ?? [];
     const otherEffects = task.otherEffects ?? [];
 
