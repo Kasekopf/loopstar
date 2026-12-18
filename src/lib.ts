@@ -5,6 +5,7 @@ import {
   Effect,
   getFuel,
   getWorkshed,
+  haveEffect,
   Item,
   Location,
   Monster,
@@ -14,6 +15,7 @@ import {
   myLevel,
   myMeat,
   myPrimestat,
+  myTurncount,
   Phylum,
   print,
   Skill,
@@ -38,6 +40,7 @@ import {
   undelay,
 } from "libram";
 import { makeValue, ValueFunctions } from "garbo-lib";
+import { args } from "./args";
 
 export function debug(message: string, color?: string): void {
   if (color) {
@@ -224,6 +227,42 @@ export function asdonFualable(amount: number): boolean {
   }
 
   return false;
+}
+
+export function asdonBanishAvailable(): boolean {
+  if (args.debug.lastasdonbumperturn && myTurncount() - args.debug.lastasdonbumperturn > 30)
+    return false;
+  if (!asdonFualable(50)) return false;
+  // The boss bat minions are not banishable, which breaks the tracking
+  const banishes = get("banishedMonsters").split(":");
+  const bumperIndex = banishes
+    .map((string) => string.toLowerCase())
+    .indexOf("spring-loaded front bumper");
+  if (bumperIndex === -1) return true;
+  return myTurncount() - parseInt(banishes[bumperIndex + 1]) > 30;
+}
+
+/**
+ * Drive the Asdon Martin with the given style while preserving reserved fuel
+ * if the tank already holds fuel for an available banish (50) or freekill (100).
+ */
+export function tryDriveAsdon(style: Effect, turns = 1): boolean {
+  if (!AsdonMartin.installed()) return false;
+  if (have(style, turns)) return true;
+
+  const fuelForBuff = 37 * Math.ceil((turns - haveEffect(style)) / 30);
+  const reserve =
+    getFuel() >= 100 && !get("_missileLauncherUsed")
+      ? 100
+      : getFuel() >= 50 && asdonBanishAvailable()
+      ? 50
+      : 0;
+
+  const targetFuel = fuelForBuff + reserve;
+  if (!asdonFualable(targetFuel)) return false;
+  if (reserve > 0 && !AsdonMartin.fillTo(targetFuel)) return false;
+
+  return AsdonMartin.drive(style, turns);
 }
 export function tryPlayApriling(modifier: string): void {
   if (!AprilingBandHelmet.have()) return;

@@ -6,7 +6,6 @@ import {
   equippedAmount,
   equippedItem,
   getInventory,
-  getWorkshed,
   inCasual,
   Item,
   itemAmount,
@@ -55,8 +54,7 @@ import {
   uneffect,
   unequip,
 } from "libram";
-import { asdonFualable } from "../lib";
-import { underStandard } from "../lib";
+import { tryDriveAsdon, underStandard } from "../lib";
 import { toTempPref } from "../args";
 
 const aprilShieldEffects = new Map<Effect, Skill>([
@@ -270,14 +268,10 @@ export function applyEffects(modifier: string, other_effects: Effect[]): void {
   ensureWithMPSwaps(useful_effects);
 
   // Use asdon martin
-  if (getWorkshed() === $item`Asdon Martin keyfob (on ring)` && asdonFualable(37)) {
-    if (modifier.includes("-combat") && have($effect`Silent Running`))
-      AsdonMartin.drive(AsdonMartin.Driving.Stealthily);
-    // else if (modifier.includes("+combat")) AsdonMartin.drive(AsdonMartin.Driving.Obnoxiously);
-    // else if (modifier.includes("init")) AsdonMartin.drive(AsdonMartin.Driving.Quickly);
-    if (modifier.includes("meat") || modifier.includes("item")) {
-      if (!have($effect`Driving Observantly`)) AsdonMartin.drive(AsdonMartin.Driving.Observantly);
-    }
+  if (modifier.includes("-combat") && have($effect`Silent Running`)) {
+    tryDriveAsdon(AsdonMartin.Driving.Stealthily);
+  } else if (modifier.includes("meat") || modifier.includes("item")) {
+    tryDriveAsdon(AsdonMartin.Driving.Observantly);
   }
 }
 

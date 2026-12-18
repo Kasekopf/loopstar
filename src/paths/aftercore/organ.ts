@@ -1,4 +1,4 @@
-import { drink, getWorkshed, haveEquipped, Item, itemAmount, toInt, visitUrl } from "kolmafia";
+import { drink, haveEquipped, Item, itemAmount, toInt, visitUrl } from "kolmafia";
 import {
   $effect,
   $familiar,
@@ -16,7 +16,7 @@ import {
 import { CombatStrategy, killMacro } from "../../engine/combat";
 import { Priorities } from "../../engine/priority";
 import { Quest } from "../../engine/task";
-import { asdonFualable, tryPlayApriling } from "../../lib";
+import { tryDriveAsdon, tryPlayApriling } from "../../lib";
 
 export const OrganQuest: Quest = {
   name: "Organ",
@@ -71,9 +71,7 @@ export const OrganQuest: Quest = {
       }),
       prepare: () => {
         tryPlayApriling("-combat");
-        if (getWorkshed() === $item`Asdon Martin keyfob (on ring)` && asdonFualable(37)) {
-          AsdonMartin.drive(AsdonMartin.Driving.Stealthily);
-        }
+        tryDriveAsdon(AsdonMartin.Driving.Stealthily);
       },
       do: $location`Infernal Rackets Backstage`,
       limit: { soft: 30 },
@@ -112,9 +110,7 @@ export const OrganQuest: Quest = {
       },
       prepare: () => {
         tryPlayApriling("+combat");
-        if (getWorkshed() === $item`Asdon Martin keyfob (on ring)` && asdonFualable(37)) {
-          AsdonMartin.drive(AsdonMartin.Driving.Obnoxiously);
-        }
+        tryDriveAsdon(AsdonMartin.Driving.Obnoxiously);
         if (have($item`autumn leaf`)) {
           ensureEffect($effect`Crunching Leaves`);
         }
