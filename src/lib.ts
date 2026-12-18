@@ -229,9 +229,10 @@ export function asdonFualable(amount: number): boolean {
   return false;
 }
 
-export function asdonBumperOffCooldown(): boolean {
+export function asdonBanishAvailable(): boolean {
   if (args.debug.lastasdonbumperturn && myTurncount() - args.debug.lastasdonbumperturn > 30)
     return false;
+  if (!asdonFualable(50)) return false;
   // The boss bat minions are not banishable, which breaks the tracking
   const banishes = get("banishedMonsters").split(":");
   const bumperIndex = banishes
@@ -239,10 +240,6 @@ export function asdonBumperOffCooldown(): boolean {
     .indexOf("spring-loaded front bumper");
   if (bumperIndex === -1) return true;
   return myTurncount() - parseInt(banishes[bumperIndex + 1]) > 30;
-}
-
-export function asdonBanishAvailable(): boolean {
-  return asdonFualable(50) && asdonBumperOffCooldown();
 }
 
 /**
@@ -257,7 +254,7 @@ export function tryDriveAsdon(style: Effect, turns = 1): boolean {
   const reserve =
     getFuel() >= 100 && !get("_missileLauncherUsed")
       ? 100
-      : getFuel() >= 50 && asdonBumperOffCooldown()
+      : getFuel() >= 50 && asdonBanishAvailable()
       ? 50
       : 0;
 
