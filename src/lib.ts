@@ -7,6 +7,7 @@ import {
   getWorkshed,
   haveEffect,
   Item,
+  itemAmount,
   Location,
   Monster,
   myAdventures,
@@ -263,6 +264,38 @@ export function tryDriveAsdon(style: Effect, turns = 1): boolean {
   if (reserve > 0 && !AsdonMartin.fillTo(targetFuel)) return false;
 
   return AsdonMartin.drive(style, turns);
+}
+
+/**
+ * Return how many magical sausages can be eaten right now (already in inventory
+ * plus craftable without dropping below meatBuffer or exceeding 23 made/eaten).
+ */
+export function affordableSausages(meatBuffer: number): number {
+  const remainingDaily = Math.max(0, 23 - get("_sausagesEaten"));
+  if (remainingDaily === 0) return 0;
+
+  const existing = itemAmount($item`magical sausage`);
+  if (existing >= remainingDaily) return remainingDaily;
+
+  const made = get("_sausagesMade");
+  const maxToMake = Math.min(
+    remainingDaily - existing,
+    Math.max(0, 23 - made),
+    itemAmount($item`magical sausage casing`)
+  );
+  const availableMeat = Math.max(0, myMeat() - meatBuffer);
+
+  let affordableToMake = 0;
+  let runningCost = 0;
+  for (let i = 1; i <= maxToMake; i++) {
+    const nextTotal = runningCost + 111 * (made + i);
+    // SausageOMaticRequest buys meat stacks/paste in 10-Meat multiples
+    if (Math.ceil(nextTotal / 10) * 10 > availableMeat) break;
+    runningCost = nextTotal;
+    affordableToMake++;
+  }
+
+  return existing + affordableToMake;
 }
 export function tryPlayApriling(modifier: string): void {
   if (!AprilingBandHelmet.have()) return;

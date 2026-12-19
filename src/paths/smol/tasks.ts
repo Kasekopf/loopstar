@@ -34,7 +34,7 @@ import {
   PrismaticBeret,
 } from "libram";
 import { NamedDeltaTask, Quest } from "../../engine/task";
-import { atLevel, tryWish } from "../../lib";
+import { affordableSausages, atLevel, tryWish } from "../../lib";
 import { args } from "../../args";
 import { customRestoreMp } from "../../engine/moods";
 import { CombatStrategy, killMacro } from "../../engine/combat";
@@ -193,8 +193,7 @@ export const SmolQuest: Quest = {
       name: "Sausage",
       after: ["Eat", "Macguffin/Diary", "Misc/Unlock Island"], // early meat-heavy tasks
       completed: () => !have($item`Kramco Sausage-o-Matic™`) || get("_sausagesEaten") >= 23,
-      ready: () =>
-        have($item`magical sausage casing`) && myMeat() >= 1000 + (1 + get("_sausagesEaten")) * 111,
+      ready: () => affordableSausages(1000) > 0,
       do: (): void => {
         // Pump-and-grind cannot be used from Left-Hand Man
         if (
@@ -204,7 +203,8 @@ export const SmolQuest: Quest = {
           useFamiliar($familiar`Left-Hand Man`);
           equip($slot`familiar`, $item`none`);
         }
-        eat(1, $item`magical sausage`);
+        const toEat = affordableSausages(1000);
+        if (toEat > 0) eat(toEat, $item`magical sausage`);
       },
       limit: { tries: 23 },
       freeaction: true,
