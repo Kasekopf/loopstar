@@ -6,13 +6,11 @@ import {
   familiarEquippedEquipment,
   fullnessLimit,
   inebrietyLimit,
-  itemAmount,
   myAdventures,
   myDaycount,
   myFullness,
   myInebriety,
   myLevel,
-  myMeat,
   restoreMp,
   retrieveItem,
   reverseNumberology,
@@ -20,8 +18,9 @@ import {
   useFamiliar,
   useSkill,
 } from "kolmafia";
-import { $effect, $familiar, $item, $skill, $slot, clamp, get, have } from "libram";
+import { $effect, $familiar, $item, $skill, $slot, get, have } from "libram";
 import { Quest } from "../../engine/task";
+import { affordableSausages } from "../../lib";
 
 export const IH8UDietQuest: Quest = {
   name: "IH8UDiet",
@@ -143,8 +142,7 @@ export const IH8UDietQuest: Quest = {
     {
       name: "Sausage",
       completed: () => !have($item`Kramco Sausage-o-Matic™`) || get("_sausagesEaten") >= 23,
-      ready: () =>
-        have($item`magical sausage casing`) && myMeat() - 3000 >= 111 * (get("_sausagesEaten") + 1),
+      ready: () => affordableSausages(3000) > 0,
       do: (): void => {
         // Pump-and-grind cannot be used from Left-Hand Man
         if (
@@ -155,23 +153,8 @@ export const IH8UDietQuest: Quest = {
           equip($slot`familiar`, $item`none`);
         }
 
-        const already = get("_sausagesEaten");
-        const maxDaily = 23 - already;
-        const casings = itemAmount($item`magical sausage casing`);
-        const availableMeat = Math.max(0, myMeat() - 3000);
-
-        let affordable = 0;
-        let runningCost = 0;
-
-        for (let i = 1; i <= maxDaily; i++) {
-          const cost = 111 * (already + i);
-          if (runningCost + cost > availableMeat) break;
-          runningCost += cost;
-          affordable++;
-        }
-
-        const toEat = clamp(Math.min(casings, affordable), 0, maxDaily);
-        eat(toEat, $item`magical sausage`);
+        const toEat = affordableSausages(3000);
+        if (toEat > 0) eat(toEat, $item`magical sausage`);
       },
       limit: { tries: 23 },
       freeaction: true,

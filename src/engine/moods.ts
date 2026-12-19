@@ -238,11 +238,12 @@ function haveEquipmentToCast(effect: Effect): boolean {
   return true;
 }
 
-export function applyEffects(modifier: string, other_effects: Effect[]): void {
+export function applyEffects(modifier: string, other_effects: Effect[], skipDefault = false): void {
   const relevantEffects = getRelevantEffects();
 
   const useful_effects = [...other_effects];
   for (const key in relevantEffects) {
+    if (key === "" && skipDefault) continue;
     if (key === "ML" && modifier.includes("-ML")) continue;
     if (modifier.includes(key)) {
       useful_effects.push(...relevantEffects[key].filter((e) => haveEquipmentToCast(e)));

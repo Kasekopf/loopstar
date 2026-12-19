@@ -682,7 +682,11 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
     // No need to buff -combat if we just force the NC
     if (task.tags?.includes("NCForce") || get("noncombatForcerActive"))
       modifier = modifier.replace("-combat", "");
-    applyEffects(modifier, [...effects, ...otherEffects]);
+    const skipDefaultEffects =
+      (undelay(task.freeaction) || undelay(task.skipprep)) && modifier === "";
+    if (!skipDefaultEffects || effects.length > 0 || otherEffects.length > 0) {
+      applyEffects(modifier, [...effects, ...otherEffects], skipDefaultEffects);
+    }
 
     try {
       cacheDress(outfit);
