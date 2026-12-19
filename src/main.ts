@@ -1,11 +1,13 @@
 import {
   Familiar,
   gametimeToInt,
+  getProperty,
   getRevision,
   inCasual,
   inHardcore,
   isDarkMode,
   Location,
+  logprint,
   myAdventures,
   myPath,
   print,
@@ -144,6 +146,7 @@ export function main(command?: string): void {
   // Execute the engine
   if (get(toTempPref("first_start"), -1) === -1) set(toTempPref("first_start"), gametimeToInt());
   set(toTempPref("script_runs"), get(toTempPref("script_runs"), 0) + 1);
+  if (args.debug.verbose) logInitialState();
   try {
     engine.run(args.debug.actions);
     if (!path.finished() && path.active()) printRemainingTasks(engine);
@@ -182,6 +185,25 @@ function printCompleteMessage(path: PathInfo): void {
       "purple"
     );
   }
+}
+
+function logInitialState(): void {
+  const statefulPrefs = [
+    "retroCapeSuperhero",
+    "retroCapeWashingInstructions",
+    "parkaMode",
+    "umbrellaState",
+    "backupCameraMode",
+    "backupCameraReverserEnabled",
+    "latteModifier",
+    "edPiece",
+    "snowsuit",
+    "ledCandleMode",
+    "boomBoxSong",
+    "stillsuitFamiliar",
+  ] as const;
+  const snapshot = Object.fromEntries(statefulPrefs.map((pref) => [pref, getProperty(pref)]));
+  logprint(`Initial state: ${JSON.stringify(snapshot)}`);
 }
 
 function printVersionInfo(): void {

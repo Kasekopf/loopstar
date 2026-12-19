@@ -19,7 +19,9 @@ import {
   Location,
   logprint,
   myAdventures,
+  myBjornedFamiliar,
   myEffects,
+  myEnthronedFamiliar,
   myFamiliar,
   myHp,
   myLevel,
@@ -43,6 +45,7 @@ import { getTaggedName, hasDelay, merge, Task } from "./task";
 import {
   $effect,
   $effects,
+  $familiar,
   $item,
   $items,
   $location,
@@ -691,11 +694,21 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
     fixFoldables(outfit);
 
     if (args.debug.verbose) {
-      const equipped = [...new Set(Slot.all().map((slot) => equippedItem(slot)))];
-      print(`Equipped: ${equipped.join(", ")}`);
-      print(`Familiar: ${myFamiliar()} (${familiarWeight(myFamiliar())}:${totalFamiliarWeight()})`);
+      const equipped = Slot.all()
+        .filter((slot) => equippedItem(slot) !== $item`none`)
+        .map((slot) => `${slot}: ${equippedItem(slot)}`);
+      if (haveEquipped($item`Buddy Bjorn`) && myBjornedFamiliar() !== $familiar`none`) {
+        equipped.push(`buddy-bjorn: ${myBjornedFamiliar()}`);
+      }
+      if (haveEquipped($item`Crown of Thrones`) && myEnthronedFamiliar() !== $familiar`none`) {
+        equipped.push(`crown-of-thrones: ${myEnthronedFamiliar()}`);
+      }
+      logprint(`Equipped: ${equipped.join(", ")}`);
+      logprint(
+        `Familiar: ${myFamiliar()} (${familiarWeight(myFamiliar())}:${totalFamiliarWeight()})`
+      );
       const effects = Object.entries(myEffects()).map((v) => `${v[0]} (${v[1]})`);
-      print(`Effects: ${effects.join(", ")}`);
+      logprint(`Effects: ${effects.join(", ")}`);
     }
     logModifiers(outfit);
 
