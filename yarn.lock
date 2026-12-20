@@ -1599,7 +1599,12 @@ core-js@^3.16.4:
   resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.45.0.tgz#556c2af44a2d9c73ea7b49504392474a9f7c947e"
   integrity sha512-c2KZL9lP4DjkN3hk/an4pWn5b5ZefhRJnAc42n6LJ19kSnbeRbdQZE5dSeE2LBol1OwJD3X1BQvFTAsa8ReeDA==
 
-core-js@^3.47.0, core-js@^3.50.0:
+core-js@^3.47.0:
+  version "3.52.0"
+  resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.52.0.tgz#1a5141b7c683adc86c055e1f5a8c4bfd8192733b"
+  integrity sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==
+
+core-js@^3.50.0:
   version "3.50.0"
   resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.50.0.tgz#a18646fcb0097650189b4504c803e887bcae4c0a"
   integrity sha512-BRWgOLKkFeCgRudR6zrs8p9XJZcE14grzKMMssoYrk6krtuEZ7MTKPIY5RzOnqsEKIR9kst7wNzphttraT+Yqw==
@@ -2165,9 +2170,9 @@ levn@^0.4.1:
     type-check "~0.4.0"
 
 libram@^0.11.43:
-  version "0.11.43"
-  resolved "https://registry.yarnpkg.com/libram/-/libram-0.11.43.tgz#4acee0e5201ad618285221ed7c4e8a3b5fbb8aa1"
-  integrity sha512-ijcR15IpVfNfD5VL9MzrJ4tKrZoFg3TOP4ETEjWzzDMLe2emjtMlRusB6im+UFrZqGnXG2MFeY6ffxyCsbDDhw==
+  version "0.11.45"
+  resolved "https://registry.yarnpkg.com/libram/-/libram-0.11.45.tgz#216560b23e933dc27f6f4ea3631b30e3adc30c8f"
+  integrity sha512-ml9C+nA1HVbKJc7LQOySELJLs/qQBE3cRQRoCCq9xAHHoVSVucMXmHsegE126WQzyxj9C9KqnMGwKuiUhgFR+Q==
   dependencies:
     core-js "^3.47.0"
     entities "^7.0.0"
