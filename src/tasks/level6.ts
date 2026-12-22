@@ -1,10 +1,59 @@
-import { visitUrl } from "kolmafia";
-import { $item, $items, $location, $skill, clamp, get, getStep, have } from "libram";
+import { canInteract, Effect, effectModifier, Item, visitUrl } from "kolmafia";
+import { $effect, $item, $items, $location, $skill, clamp, get, getStep, have } from "libram";
 import { atLevel } from "../lib";
 import { Priorities } from "../engine/priority";
 import { councilSafe } from "./level12";
 import { Quest, ResourceRequest, Resources } from "../engine/task";
 import { tryPlayApriling } from "../lib";
+
+// The latte mug pins the off-hand in Heart and Elbow, keeping the cocoon umbrella out,
+// so those turns sit at -33% instead of the -35% cap. Two extra -5% sources close the gap.
+// moods.ts only offers the free ones after the necklace quest, so add them here.
+const FRIARS_POTIONS = $items`Pork Elf deodorant, trampled ticket stub`; // -5% each, 25/30 turns
+const FRIARS_POTION_PRICE = 500; // mall 150/100 on 2026-11-04
+const FRIARS_EXTRA_SOURCES = 2;
+
+function potionEffect(item: Item): Effect {
+  return effectModifier(item, "Effect");
+}
+
+function freeFriarsEffects(): Effect[] {
+  const result: Effect[] = [];
+  if (
+    have($item`Clan VIP Lounge key`) &&
+    (get("_photoBoothEffects", 0) < 3 || have($effect`Wild and Westy!`))
+  )
+    result.push($effect`Wild and Westy!`);
+  if (
+    have($skill`Emotionally Chipped`) &&
+    (get("_feelLonelyUsed") < 3 || have($effect`Feeling Lonely`))
+  )
+    result.push($effect`Feeling Lonely`);
+  return result;
+}
+
+// Potions fill whatever the free sources could not, cheapest first.
+function friarsPotionsWanted(): Item[] {
+  const missing = FRIARS_EXTRA_SOURCES - freeFriarsEffects().length;
+  return FRIARS_POTIONS.slice(0, Math.max(0, missing));
+}
+
+function friarsEffects(): Effect[] {
+  const potions = friarsPotionsWanted()
+    .filter((item) => have(item) || have(potionEffect(item)))
+    .map(potionEffect);
+  return [...freeFriarsEffects(), ...potions];
+}
+
+function friarsAcquire() {
+  if (!canInteract()) return [];
+  return friarsPotionsWanted().map((item) => ({
+    item,
+    price: FRIARS_POTION_PRICE,
+    optional: true,
+    useful: () => !have(potionEffect(item)),
+  }));
+}
 
 export const FriarQuest: Quest = {
   name: "Friar",
@@ -36,6 +85,8 @@ export const FriarQuest: Quest = {
         tryPlayApriling("-combat");
       },
       do: $location`The Dark Heart of the Woods`,
+      effects: friarsEffects,
+      acquire: friarsAcquire,
       outfit: () => {
         if (have($item`latte lovers member's mug`) && !get("latteUnlocks").includes("wing")) {
           return { modifier: "-combat", equip: $items`latte lovers member's mug` };
@@ -58,6 +109,8 @@ export const FriarQuest: Quest = {
         tryPlayApriling("-combat");
       },
       do: $location`The Dark Neck of the Woods`,
+      effects: friarsEffects,
+      acquire: friarsAcquire,
       outfit: { modifier: "-combat" },
       choices: { 1428: 2 },
       resources: () => {
@@ -87,6 +140,8 @@ export const FriarQuest: Quest = {
         tryPlayApriling("-combat");
       },
       do: $location`The Dark Elbow of the Woods`,
+      effects: friarsEffects,
+      acquire: friarsAcquire,
       outfit: () => {
         if (have($item`latte lovers member's mug`) && !get("latteUnlocks").includes("vitamins")) {
           return { modifier: "-combat", equip: $items`latte lovers member's mug` };
