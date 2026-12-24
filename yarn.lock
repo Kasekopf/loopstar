@@ -1938,10 +1938,10 @@ function-bind@^1.1.2:
   resolved "https://registry.yarnpkg.com/function-bind/-/function-bind-1.1.2.tgz#2c02d864d97f3ea6c8830c464cbd11ab6eab7a1c"
   integrity sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==
 
-garbo-lib@^1.0.3:
-  version "1.0.3"
-  resolved "https://registry.yarnpkg.com/garbo-lib/-/garbo-lib-1.0.3.tgz#e31dff51f616e2bb59d513f285706b4b6a6845b2"
-  integrity sha512-V6XWYXHCUlR7m7QZZv30XJFlxdF0+8JJQUV4qFSzNq0Z/LrKiVQydygQqFR8mU9AXLckZqgmaf7guOxSqOuy2Q==
+garbo-lib@^1.0.4:
+  version "1.0.4"
+  resolved "https://registry.yarnpkg.com/garbo-lib/-/garbo-lib-1.0.4.tgz#d88156799b5dfc35e447d10d9773777fbd963012"
+  integrity sha512-jY/IYnLQ3cTdJU95Cm5f7qp0N95EFetXrN/gJolnf/tZC9M1E8hpzAzvL046nkLDDL4RVeLXfFfRdWqB74sVFQ==
 
 gensync@^1.0.0-beta.2:
   version "1.0.0-beta.2"
@@ -1996,10 +1996,10 @@ graphemer@^1.4.0:
   resolved "https://registry.yarnpkg.com/graphemer/-/graphemer-1.4.0.tgz#fb2f1d55e0e3a1849aeffc90c4fa0dd53a0e66c6"
   integrity sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==
 
-grimoire-kolmafia@^0.3.36:
-  version "0.3.36"
-  resolved "https://registry.yarnpkg.com/grimoire-kolmafia/-/grimoire-kolmafia-0.3.36.tgz#00fa7a3dd2cf60c96f3715c78ab02c5d6634a0ea"
-  integrity sha512-PC99U/UfFGFEpcuJbIZbq3NFwonw8mFnLrMLO4lvUpwPubWkcW2Zl9VE6eLZcDYj+huxvosw7g2p3rd/DNypdw==
+grimoire-kolmafia@^0.4.0:
+  version "0.4.0"
+  resolved "https://registry.yarnpkg.com/grimoire-kolmafia/-/grimoire-kolmafia-0.4.0.tgz#afeee28316d67be26b5ef65d0f1a34dd502cf3b4"
+  integrity sha512-Ivr2DBX5P3u1L2blzaHSCkcRhiOgSBgX/t6QRiK6RSWokdc02oZAMCwR8QCz4tOCoByIuG8OG7aTRPbOVqYmaQ==
   dependencies:
     core-js "^3.50.0"
 
@@ -2146,10 +2146,10 @@ keyv@^4.5.4:
   dependencies:
     json-buffer "3.0.1"
 
-kolmafia@^5.29481.0:
-  version "5.29481.0"
-  resolved "https://registry.yarnpkg.com/kolmafia/-/kolmafia-5.29481.0.tgz#a9f5a92d4b761e29f5d8d6157a209fdb8cbf7d0c"
-  integrity sha512-FK8p+ijGDEh94KGVgmvHGLTiqoUEWYfEtJf3vHehcpuZr1t+a2TRTunSGBng2sZBtO+xTdkgdCr5EFm4kcg1mg==
+kolmafia@^5.29560.0:
+  version "5.29560.0"
+  resolved "https://registry.yarnpkg.com/kolmafia/-/kolmafia-5.29560.0.tgz#23d1aa41faf7ddedd3252905b3bc4dcddb3636c9"
+  integrity sha512-Uqakr1puWZRGzTZHH/qNbIQKGUjYnLfmeqaEGC/kVFSo6kMU7UJ9iFHuCJBI7RFcsrQ+7fjfWNbu+PgHQzAiBg==
 
 kysely@0.29.6:
   version "0.29.6"
@@ -2169,7 +2169,7 @@ levn@^0.4.1:
     prelude-ls "^1.2.1"
     type-check "~0.4.0"
 
-libram@^0.11.43:
+libram@^0.11.45:
   version "0.11.45"
   resolved "https://registry.yarnpkg.com/libram/-/libram-0.11.45.tgz#216560b23e933dc27f6f4ea3631b30e3adc30c8f"
   integrity sha512-ml9C+nA1HVbKJc7LQOySELJLs/qQBE3cRQRoCCq9xAHHoVSVucMXmHsegE126WQzyxj9C9KqnMGwKuiUhgFR+Q==
