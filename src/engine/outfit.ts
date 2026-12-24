@@ -180,10 +180,8 @@ function profitFamiliar(): Familiar {
   ).familiar;
 }
 
-export function getModifiersFrom(outfit: OutfitSpec | Outfit | undefined): string {
-  if (!outfit?.modifier) return "";
-  if (Array.isArray(outfit.modifier)) return outfit.modifier.join(",");
-  return outfit.modifier;
+export function getModifiersFrom(outfit: Outfit | undefined): string {
+  return outfit ? outfit.maximizeParameters().join(",") : "";
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
