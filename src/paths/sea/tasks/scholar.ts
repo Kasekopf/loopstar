@@ -21,12 +21,14 @@ import {
   buy,
   cliExecute,
   inHardcore,
+  myFamiliar,
   myHp,
   myMaxhp,
   myMaxmp,
   myMp,
   totalFreeRests,
   use,
+  useFamiliar,
   useSkill,
   visitUrl,
 } from "kolmafia";
@@ -64,16 +66,31 @@ function readyToAbyss(): boolean {
 export function freeRest(): boolean {
   if (get("timesRested") >= totalFreeRests()) return false;
 
+  const startFamiliar = myFamiliar();
+  const wantKnucklebones =
+    have($familiar`Skeleton of Crimbo Past`) &&
+    get("_knuckleboneRests") < 5 &&
+    get("_knuckleboneDrops") < 100;
+  if (wantKnucklebones) {
+    useFamiliar($familiar`Skeleton of Crimbo Past`);
+  }
+
   if (myHp() >= myMaxhp() && myMp() >= myMaxmp()) {
     useSkill($skill`Donho's Bubbly Ballad`);
   }
 
-  if (get("chateauAvailable")) {
+  if (wantKnucklebones && (myHp() < myMaxhp() || myMp() < myMaxmp())) {
+    visitUrl("campground.php?action=rest");
+  } else if (get("chateauAvailable")) {
     visitUrl("place.php?whichplace=chateau&action=chateau_restlabelfree");
   } else if (get("getawayCampsiteUnlocked")) {
     visitUrl("place.php?whichplace=campaway&action=campaway_tentclick");
   } else {
     visitUrl("campground.php?action=rest");
+  }
+
+  if (myFamiliar() !== startFamiliar) {
+    useFamiliar(startFamiliar);
   }
 
   return true;
