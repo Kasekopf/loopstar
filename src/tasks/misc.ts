@@ -918,8 +918,18 @@ export const MiscQuest: Quest = {
       after: [],
       ready: () => CinchoDeMayo.currentCinch() + CinchoDeMayo.cinchRestoredBy() <= 100,
       completed: () => !have($item`Cincho de Mayo`) || get("timesRested") >= totalFreeRests(),
+      outfit: (): OutfitSpec =>
+        have($familiar`Skeleton of Crimbo Past`) &&
+        get("_knuckleboneRests") < 5 &&
+        get("_knuckleboneDrops") < 100
+          ? { familiar: $familiar`Skeleton of Crimbo Past` }
+          : {},
       do: () => {
-        if (get("chateauAvailable") && !underStandard()) {
+        const wantKnucklebones =
+          have($familiar`Skeleton of Crimbo Past`) &&
+          get("_knuckleboneRests") < 5 &&
+          get("_knuckleboneDrops") < 100;
+        if (!wantKnucklebones && get("chateauAvailable") && !underStandard()) {
           visitUrl("place.php?whichplace=chateau&action=chateau_restlabelfree");
           return;
         }
@@ -958,7 +968,11 @@ export const MiscQuest: Quest = {
           }
         }
 
-        if (get("getawayCampsiteUnlocked") && !underStandard()) {
+        if (wantKnucklebones && (myMp() < myMaxmp() || myHp() < myMaxhp())) {
+          visitUrl("campground.php?action=rest");
+        } else if (get("chateauAvailable") && !underStandard()) {
+          visitUrl("place.php?whichplace=chateau&action=chateau_restlabelfree");
+        } else if (get("getawayCampsiteUnlocked") && !underStandard()) {
           visitUrl("place.php?whichplace=campaway&action=campaway_tentclick");
         } else {
           visitUrl("campground.php?action=rest");
