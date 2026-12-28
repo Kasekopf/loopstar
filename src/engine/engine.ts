@@ -308,6 +308,14 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
       $monster`slime blob`,
     ];
     if (get("camelSpit") === 100) monster_blacklist.push($monster`pygmy bowler`); // we will spit
+    const banishState = globalStateCache.banishes();
+    if (!task.ignorebanishes?.()) {
+      monster_blacklist.push(
+        ...banishState.unbanished("banish", combat),
+        ...banishState.unbanished("killBanish", combat)
+      );
+    }
+    const unique_blacklist = [...new Set(monster_blacklist)];
     if (
       have($item`rock band flyers`) &&
       !flyersDone() &&
@@ -316,7 +324,7 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
     ) {
       combat.macro(
         new Macro().if_(
-          `!hpbelow 50 && ${monster_blacklist.map((m) => `!monsterid ${m.id}`).join(" && ")}`,
+          `!hpbelow 50 && ${unique_blacklist.map((m) => `!monsterid ${m.id}`).join(" && ")}`,
           new Macro().tryItem($item`rock band flyers`)
         ),
         undefined,
@@ -350,7 +358,6 @@ export class Engine extends BaseEngine<CombatActions, ActiveTask> {
         resources.provide("forceItems", force_item_source);
       }
 
-      const banishState = globalStateCache.banishes();
       const unbanished = banishState.unbanished("banish", combat);
       const unkillbanished = banishState.unbanished("killBanish", combat);
       if (
