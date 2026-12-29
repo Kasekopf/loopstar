@@ -193,7 +193,6 @@ const acquireSpecs: AcquireSpec[] = [
   {
     what: $item`rusty hedge trimmers`,
     needed: () => {
-      if (get("twinPeakProgress") === 0) return 0;
       if (get("twinPeakProgress") === 15) return 0;
       return [
         get("twinPeakProgress") & 1,
