@@ -400,7 +400,7 @@ export const DigitalQuest: Quest = {
       outfit: {
         modifier: "meat",
         equip: $items`continuum transfunctioner`,
-        avoid: $items`Roman Candelabra`,
+        avoid: $items`Roman Candelabra, cursed magnifying glass, "I Voted!" sticker`,
       },
       combat: new CombatStrategy().kill(),
       limit: { soft: 16 },
