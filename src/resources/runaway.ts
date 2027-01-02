@@ -251,7 +251,9 @@ export function planFamiliarGear(
   }
 
   for (const equip of forcedEquips) {
-    outfit.equip(equip);
+    if (outfit.equip(equip)) {
+      attainableWeight += numericModifier(equip, "Familiar Weight");
+    }
   }
 
   for (const option of famweightOptions) {
@@ -259,7 +261,9 @@ export function planFamiliarGear(
     if (option.rider && !have(option.rider)) continue;
     if (outfit.equip(option.thing)) {
       attainableWeight += numericModifier(option.thing, "Familiar Weight");
-      if (option.rider) outfit.equip({ riders: { "buddy-bjorn": option.rider } });
+      if (option.rider && outfit.equip({ riders: { "buddy-bjorn": option.rider } })) {
+        attainableWeight += numericModifier(`Throne:${option.rider}`, "Familiar Weight");
+      }
     }
   }
 
