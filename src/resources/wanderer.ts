@@ -37,7 +37,7 @@ export interface WandererSource extends Resource {
   chance: () => number;
   action?: DelayedMacro;
   possible: () => boolean; // If it is possible to encounter this on accident in the current character state.
-  chainable: boolean;
+  chainable: boolean | (() => boolean);
   fulloutfit?: boolean; // Prefer somewhere with no outfit requirements
 }
 
@@ -108,7 +108,7 @@ export const wandererSources: WandererSource[] = [
       return result;
     },
     possible: () => SourceTerminal.have() && Counter.get("Digitize Monster") <= 5,
-    chainable: true, // Assuming the copy is chainable
+    chainable: () => SourceTerminal.getDigitizeMonsterCount() + 1 !== args.minor.redigitize, // Assuming the copy is chainable
   },
   {
     name: "Voted",
@@ -221,7 +221,7 @@ export const wandererSources: WandererSource[] = [
       return result;
     },
     possible: () => haveEquipped($item`Kramco Sausage-o-Matic™`),
-    chainable: true,
+    chainable: () => !SourceTerminal.have() || SourceTerminal.getDigitizeUses() > 0,
   },
 
   {

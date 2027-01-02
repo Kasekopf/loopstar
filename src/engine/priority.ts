@@ -229,7 +229,7 @@ export class Prioritization {
               wandererOutfit.canEquip(source.equip) &&
               source.length <= delayRemaing
           );
-          if (chainable && wanderer.chainable && !task.nochain) {
+          if (chainable && undelay(wanderer.chainable) && !task.nochain) {
             result.priorities.add(Priorities.ChainWanderer);
             result._chain = chainable;
           } else if (undelay(task.preferwanderer)) {
