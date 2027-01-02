@@ -126,6 +126,9 @@ export const GiantQuest: Quest = {
     {
       name: "Airship",
       after: ["Grow Beanstalk", "Airship YR Healer"],
+      prepare: () => {
+        if ($location`The Penultimate Fantasy Airship`.turnsSpent >= 5) tryPlayApriling("-combat");
+      },
       completed: () => have($item`S.O.C.K.`),
       do: $location`The Penultimate Fantasy Airship`,
       // Other options (bat wings) are sometimes chosen by choice script
