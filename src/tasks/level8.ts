@@ -30,7 +30,7 @@ import {
 import { Quest, ResourceRequest, Resources } from "../engine/task";
 import { Priorities } from "../engine/priority";
 import { CombatStrategy } from "../engine/combat";
-import { atLevel, haveHugeLarge } from "../lib";
+import { atLevel, haveHugeLarge, tryPlayApriling } from "../lib";
 import { councilSafe } from "./level12";
 import { coldPlanner } from "../engine/outfit";
 import { trainSetAvailable } from "./misc";
@@ -169,6 +169,7 @@ export const McLargeHugeQuest: Quest = {
     {
       name: "Extreme Snowboard Initial",
       after: ["Trapper Return", "Extreme Outfit"],
+      prepare: () => tryPlayApriling("-combat"),
       completed: () => get("currentExtremity") >= 1 || getStep("questL08Trapper") >= 3,
       do: $location`The eXtreme Slope`,
       outfit: () => {
@@ -187,6 +188,7 @@ export const McLargeHugeQuest: Quest = {
     {
       name: "Extreme Snowboard",
       after: ["Trapper Return", "Extreme Outfit", "Extreme Snowboard Initial"],
+      prepare: () => tryPlayApriling("-combat"),
       completed: () => get("currentExtremity") >= 3 || getStep("questL08Trapper") >= 3,
       do: $location`The eXtreme Slope`,
       outfit: () => {

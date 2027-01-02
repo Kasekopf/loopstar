@@ -172,6 +172,7 @@ const Manor2: Task[] = [
   {
     name: "Gallery",
     after: ["Gallery Delay"],
+    prepare: () => tryPlayApriling("-combat"),
     completed: () => have($item`Lady Spookyraven's dancing shoes`) || getStep("questM21Dance") >= 2,
     do: $location`The Haunted Gallery`,
     choices: { 89: 6, 896: 1 }, // TODO: louvre
@@ -196,6 +197,7 @@ const Manor2: Task[] = [
   {
     name: "Bathroom",
     after: ["Bathroom Delay"],
+    prepare: () => tryPlayApriling("-combat"),
     completed: () => have($item`Lady Spookyraven's powder puff`) || getStep("questM21Dance") >= 2,
     do: $location`The Haunted Bathroom`,
     choices: { 881: 1, 105: 1, 892: 1 },
@@ -298,6 +300,7 @@ const ManorBasement: Task[] = [
   {
     name: "Ballroom",
     after: ["Ballroom Delay"],
+    prepare: () => tryPlayApriling("-combat"),
     completed: () => getStep("questL11Manor") >= 1,
     do: $location`The Haunted Ballroom`,
     outfit: { modifier: "-combat" },
