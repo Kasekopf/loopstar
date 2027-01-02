@@ -1279,7 +1279,8 @@ export const MiscQuest: Quest = {
         .killHard(),
       outfit: {
         familiar: $familiar`Frumious Bandersnatch`,
-        equip: $items`Greatest American Pants, familiar scrapbook, yule hatchet, June cleaver, sea salt scrubs, Everfull Dart Holster, teacher's pen, toy Cupid bow`,
+        weapon: $items`yule hatchet, June cleaver`,
+        equip: $items`Greatest American Pants, familiar scrapbook, sea salt scrubs, Everfull Dart Holster, teacher's pen, toy Cupid bow`,
         modifier: "mainstat, 4exp, HP",
       },
       effects: $effects`Spirit of Peppermint`,
