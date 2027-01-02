@@ -108,7 +108,7 @@ export const wandererSources: WandererSource[] = [
       return result;
     },
     possible: () => SourceTerminal.have() && Counter.get("Digitize Monster") <= 5,
-    chainable: true, // Assuming the copy is chainable
+    chainable: () => SourceTerminal.getDigitizeMonsterCount() + 1 !== args.minor.redigitize, // Assuming the copy is chainable
   },
   {
     name: "Voted",
